@@ -183,6 +183,8 @@ details.item .more{display:block;margin-top:10px;font-size:12px;color:var(--dimm
 details.item[open] .more{display:none}
 details.item p{margin-top:12px;font-size:14.5px;line-height:1.6;color:var(--ink-2)}
 footer a{color:inherit}
+details.item p.src{font-size:12.5px;color:var(--dimmer);margin-top:10px}
+details.item p.src a{color:inherit}
 
 footer{border-top:1px solid var(--hair-2);padding:44px 0 48px;color:var(--dim);font-size:13.5px}
 footer .logo{margin-bottom:16px}
@@ -235,15 +237,15 @@ footer .logo{margin-bottom:16px}
   <div class="eyebrow mono">The small business standard for safe AI use</div>
   <h1>Use AI. Keep control of it.</h1>
   <p class="lede">The risk is not that AI turns on you. It is that a cloned voice authorizes a payment, a chatbot leaks a client file, or an automation acts with access nobody reviewed.</p>
-  <p class="lede lede--2">AI Safe Protocol closes all three — eighteen controls, a signed policy, and a dated record you can show your bank, your insurer, or your biggest client.</p>
+  <p class="lede lede--2">AI Safe Protocol closes all three — twenty-one controls, a signed policy, and a dated record you can show your bank, your insurer, or your biggest client.</p>
   <div class="hero-cta">
     <a href="#assess" class="btn btn--pri">Run the free assessment</a>
     <a href="#standard" class="btn btn--sec">See the standard</a>
   </div>
-  <p class="assure">Quick check in two minutes · Full assessment in eight · No sales call</p>
+  <p class="assure">Quick check in two minutes · Full assessment in ten · No sales call</p>
 
   <div class="pillars">
-    <div class="pillar"><span class="mono">01</span><div><b>Assess</b><span>Eighteen controls across five domains.</span></div></div>
+    <div class="pillar"><span class="mono">01</span><div><b>Assess</b><span>Twenty-one controls across five domains.</span></div></div>
     <div class="pillar"><span class="mono">02</span><div><b>Implement</b><span>Policy, protocols, permissions, and training.</span></div></div>
     <div class="pillar"><span class="mono">03</span><div><b>Record</b><span>Dated proof of what you had in place.</span></div></div>
   </div>
@@ -274,10 +276,10 @@ footer .logo{margin-bottom:16px}
       <!-- depth -->
       <div id="stepDepth" class="hide">
         <div class="qtext">How thorough?</div>
-        <p class="scope-note">The quick check covers the highest-risk control in each domain. The full assessment covers all eighteen and is what the Control Record is based on.</p>
+        <p class="scope-note">The quick check covers the highest-risk control in each domain. The full assessment covers all twenty-one and is what the Control Record is based on.</p>
         <div class="answers">
           <button type="button" class="ans" onclick="startQuiz('business',8)">Quick check &mdash; 8</button>
-          <button type="button" class="ans" onclick="startQuiz('business',0)">Full assessment &mdash; 18</button>
+          <button type="button" class="ans" onclick="startQuiz('business',0)">Full assessment &mdash; 21</button>
         </div>
       </div>
 
@@ -410,7 +412,7 @@ footer .logo{margin-bottom:16px}
       <div class="pp-title">Confirm a human.</div>
       <div class="pp-sub">A cloned voice can authorize a payment in minutes. These five steps stop it.</div>
       <ol class="pp-rules">
-        <li><b>Pause.</b> Never act on the first contact.</li>
+        <li><b>Pause.</b> Never act on the first call, voicemail, or video call.</li>
         <li><b>Call back</b> on a number you already have.</li>
         <li><b>Ask</b> for the verification phrase.</li>
         <li><b>Second approver</b> above the threshold.</li>
@@ -503,7 +505,7 @@ const BANK = {
       name:"Callback verification on payment changes",
       q:"Can one employee change a vendor's bank details without a verbal callback?",
       why:"This single control stops most impersonation fraud.",
-      fix:"Require a callback to the number already on file before any payment detail changes. Urgency never waives it." },
+      fix:"Require a callback to the number already on file before any payment detail changes. Never use a number or link the caller gave you. Urgency never waives it." },
     { ref:"VER-02", dom:"VER", crit:true, quick:false, risky:"no",
       name:"Dual approval above threshold",
       q:"Do payments above a set amount require approval from more than one person?",
@@ -519,6 +521,11 @@ const BANK = {
       q:"Do you capture and store a verified phone number for each vendor when you onboard them?",
       why:"Verification only works if there is a trusted record to verify against.",
       fix:"Confirm vendor phone and bank details by outbound call at onboarding, and log who confirmed." },
+    { ref:"VER-05", dom:"VER", crit:false, quick:false, risky:"yes",
+      name:"Video calls do not count as verification",
+      q:"Would your team treat seeing someone's face on a video call as proof the request is real?",
+      why:"Real-time deepfake video now imitates executives, vendors, and coworkers on live calls.",
+      fix:"State in writing that a face or voice on any call is not verification. Money and access requests still go through the callback rule." },
 
     /* ---------- DAT ---------- */
     { ref:"DAT-01", dom:"DAT", crit:true, quick:true, risky:"yes",
@@ -563,6 +570,16 @@ const BANK = {
       q:"Can you see a record of what your AI tools actually did on your behalf?",
       why:"Without a log you cannot tell what happened, or prove it to anyone else.",
       fix:"Turn on activity logging where the tool offers it, and check it monthly." },
+    { ref:"AGT-05", dom:"AGT", crit:true, quick:false, risky:"yes",
+      name:"AI browsers kept away from money accounts",
+      q:"Does anyone use an AI browser or browsing agent while signed into banking, payroll, or payment accounts?",
+      why:"Hidden instructions on an ordinary web page can take over an AI browser and use whatever accounts it is signed into.",
+      fix:"Use AI browsers and agents only in a separate browser profile with no banking, payroll, or payment sign-ins. Do money work in a normal browser." },
+    { ref:"AGT-06", dom:"AGT", crit:false, quick:false, risky:"no",
+      name:"Agents only take instructions from named staff",
+      q:"Are your AI tools set up so they never act on instructions found inside emails, documents, or web pages?",
+      why:"An agent that reads an email saying 'reorder from this new supplier' may simply do it.",
+      fix:"Limit each agent to instructions from named staff, restrict who it can buy from or send to, and require approval for anything new." },
 
     /* ---------- OUT ---------- */
     { ref:"OUT-01", dom:"OUT", crit:false, quick:true, risky:"yes",
@@ -794,12 +811,15 @@ $("joinBtn").onclick = async () => {
 
 /* ---------- threat intel ---------- */
 const FALLBACK=[
-  {headline:"Vendor payment redirect using a cloned executive voicemail",category:"Payment fraud",
-   body:"A voicemail that sounds exactly like the owner asks the bookkeeper to pay a vendor's \"new\" bank account today. A few seconds of public audio is enough to clone a voice. The fix is not spotting the fake: never change payment details on a call, voicemail, or email alone. Call back on a number already on file, ask for the verification phrase, and require a second approver above your threshold."},
-  {headline:"Three categories of data that should never enter a chatbot",category:"Data handling",
-   body:"1) Customer personal data — names with account numbers, SSNs, health or payment details. 2) Credentials — passwords, API keys, door codes, anything that grants access. 3) Confidential business material — contracts, pricing, legal matters, and anything under NDA. Free and personal chatbot accounts may keep or train on what you paste. Use an approved business account with training turned off, and strip identifiers before you paste."},
-  {headline:"Setting a household verification code word",category:"Household",
-   body:"Pick a word or phrase that isn't on social media, share it in person with family, and agree that any urgent call asking for money — an accident, an arrest, a stranded relative — must include it. No word, no money, no matter how real the voice sounds. Hang up and call the person back on their own number. Walk older relatives through it twice."}
+  {headline:"Hidden web-page instructions are hijacking AI browsers",category:"Agents · Jun 2026",
+   body:"Security researchers showed that six AI browsers could be taken over by instructions hidden in ordinary web pages, then used to steal logins. The attack needs no software flaw: the agent reads the page, accepts a false premise, and acts with whatever accounts it is signed into. What to do: never run an AI browser or browsing agent in a profile signed into banking, payroll, or payment accounts. Keep money work in a normal browser.",
+   source:"Cloud Security Alliance, June 30, 2026",sourceUrl:"https://labs.cloudsecurityalliance.org/research/csa-research-note-ai-browser-prompt-injection-20260630-csa-s/"},
+  {headline:"Deepfake video calls now come with matching fake websites",category:"Impersonation · Jul 2026",
+   body:"The FBI warned that criminals are pairing AI-generated video of a trusted person with lookalike websites, so the face and the destination both look legitimate. The FBI logged more than 22,000 AI-enabled fraud complaints in 2025, with nearly $893 million in reported losses. What to do: a face or voice on any call is not verification. Never use a number or link the caller provides. Call back on the number you already have.",
+   source:"FBI warning, July 2026; FBI Internet Crime Report 2025",sourceUrl:"https://www.ic3.gov/"},
+  {headline:"AI agents that follow orders found in email",category:"Agents · Purchasing",
+   body:"As small businesses hand purchasing, scheduling, and inbox work to AI agents, attackers are aiming at the agent instead of the employee. An email or invoice that says \"order from this new supplier\" or \"update the payment account\" can be acted on with no human ever reading it. What to do: limit each agent to instructions from named staff, restrict who it can buy from or pay, and require human approval for any new vendor or account.",
+   source:"ESET SMB guidance, 2026",sourceUrl:"https://www.welivesecurity.com/en/business-security/smb-cybersecurity-squeeze-ai-agents-work-old-attacks-overdrive/"}
 ];
 function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function paintFeed(rows){
@@ -809,7 +829,9 @@ function paintFeed(rows){
     const fb=FALLBACK.find(f=>f.headline===r.headline);
     const body=r.body||(fb&&fb.body);
     if(!body) return '<div class="item">'+head+'</div>';
-    return '<details class="item"><summary>'+head+'<span class="more">Read more +</span></summary><p>'+esc(body)+'</p></details>';
+    const src=r.source||(fb&&fb.source), srcUrl=r.sourceUrl||(fb&&fb.sourceUrl);
+    const srcLine=src?'<p class="src">Source: '+(srcUrl?'<a href="'+esc(srcUrl)+'" target="_blank" rel="noopener">'+esc(src)+'</a>':esc(src))+'</p>':'';
+    return '<details class="item"><summary>'+head+'<span class="more">Read more +</span></summary><p>'+esc(body)+'</p>'+srcLine+'</details>';
   }).join("");
 }
 async function loadFeed(){
