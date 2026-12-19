@@ -177,6 +177,12 @@ table.ctrl .fixline{color:var(--dim);font-size:13.5px;margin-top:5px;display:blo
 .item:hover{border-color:var(--hair-2)}
 .item .mono{color:var(--seal);display:block;margin-bottom:9px}
 .item h3{font-size:16.5px;font-weight:700;line-height:1.33;letter-spacing:-.02em}
+details.item summary{list-style:none;cursor:pointer}
+details.item summary::-webkit-details-marker{display:none}
+details.item .more{display:block;margin-top:10px;font-size:12px;color:var(--dimmer)}
+details.item[open] .more{display:none}
+details.item p{margin-top:12px;font-size:14.5px;line-height:1.6;color:var(--ink-2)}
+footer a{color:inherit}
 
 footer{border-top:1px solid var(--hair-2);padding:44px 0 48px;color:var(--dim);font-size:13.5px}
 footer .logo{margin-bottom:16px}
@@ -315,7 +321,7 @@ footer .logo{margin-bottom:16px}
     </table>
 
     <div class="gate">
-      <div class="mono" style="color:var(--dimmer);margin-bottom:11px">Email me this record + weekly threat updates</div>
+      <div class="mono" style="color:var(--dimmer);margin-bottom:11px">Email me this record + threat updates</div>
       <input type="email" id="email" placeholder="name@company.com" autocomplete="email" aria-label="Email address">
       <button type="button" class="btn btn--pri" id="joinBtn" style="width:100%">Send my Control Record</button>
       <p class="note" id="note" role="status"></p>
@@ -358,7 +364,7 @@ footer .logo{margin-bottom:16px}
     <div class="tier">
       <h3>Incident Response Pack</h3>
       <div class="who">For the hour it actually happens.</div>
-      <div class="amt">$49<small>One time</small></div>
+      <div class="amt">$49<small>Value · included in the Control Pack</small></div>
       <ul>
         <li><b>First-hour sequence</b> — what to do, in order, before anything else</li>
         <li><b>Bank recall template</b> — including the Hold Harmless Letter to ask for by name</li>
@@ -366,13 +372,13 @@ footer .logo{margin-bottom:16px}
         <li><b>Evidence checklist</b> — what not to delete</li>
         <li><b>Who to call</b> — wall sheet, plus wallet cards for every phone</li>
       </ul>
-      <a href="#assess" class="btn btn--sec" style="text-align:center">Included in the Control Pack</a>
+      <a href="https://aisafeprotocol.gumroad.com/l/cpqrnz?wanted=true" class="btn btn--sec" style="text-align:center">Get it in the Control Pack — $499</a>
     </div>
 
     <div class="tier">
       <h3>Annual Renewal</h3>
-      <div class="who">For businesses already on the standard.</div>
-      <div class="amt">$149<small>Per year</small></div>
+      <div class="who">Existing Control Pack customers only. New here? Start with the Control Pack.</div>
+      <div class="amt">$149<small>Per year · existing customers</small></div>
       <ul>
         <li><b>Updated policy and protocol</b> — revised for the tools and threats that emerged this year</li>
         <li><b>Refreshed training</b> — new scenarios, new knowledge check, so staff aren't retaking the same test</li>
@@ -380,7 +386,7 @@ footer .logo{margin-bottom:16px}
         <li><b>Reassessment</b> — a new Control Record with this year's date</li>
         <li><b>New certificate</b> — dated for the wall</li>
       </ul>
-      <a href="https://aisafeprotocol.gumroad.com/l/utjoo?wanted=true" class="btn btn--sec" style="text-align:center">Renew for this year — $149</a>
+      <a href="https://aisafeprotocol.gumroad.com/l/utjoo?wanted=true" class="btn btn--sec" style="text-align:center">Renew (existing customers) — $149</a>
     </div>
   </div>
 
@@ -431,7 +437,7 @@ footer .logo{margin-bottom:16px}
       </ul>
       <div class="amt">$29<small>Instant PDF · 11×17 and US Letter</small></div>
       <a href="https://aisafeprotocol.gumroad.com/l/plirym?wanted=true" class="btn btn--pri" style="text-align:center" id="buyPrintout">Get the poster set</a>
-      <p class="micro">Includes the Home Robot Buyer's Questions — twenty questions to ask a manufacturer before you buy. Print as many copies as you need. All seven sheets are included in the Control Pack below.</p>
+      <p class="micro">Includes the Home Robot Buyer's Questions — twenty questions to ask a manufacturer before you buy. Print as many copies as you need. All seven sheets are included in the Control Pack above.</p>
     </div>
   </div>
 </div>
@@ -441,8 +447,8 @@ footer .logo{margin-bottom:16px}
 <section id="intel">
 <div class="wrap">
   <div class="sec-label mono">Threat intelligence · Free</div>
-  <h2>Current activity.</h2>
-  <p class="sub">Published as techniques appear in the field, not after they reach the news cycle.</p>
+  <h2>What to watch for.</h2>
+  <p class="sub">The AI fraud and data-leak patterns small businesses actually run into — and what to do about each. Tap one to read it.</p>
   <div class="feed" id="feedGrid">
     <div class="item"><span class="mono">Loading</span><h3>Retrieving current advisories…</h3></div>
   </div>
@@ -458,7 +464,7 @@ footer .logo{margin-bottom:16px}
       </svg>
       AI Safe Protocol
     </div>
-    <p>Assessment · Poster · The standard · Threat intelligence · Contact</p>
+    <p><a href="#assess">Assessment</a> · <a href="#printout">Poster</a> · <a href="#standard">The standard</a> · <a href="#intel">Threat intelligence</a></p>
     <p class="fine">AI Safe Protocol provides security guidance, policy templates, and training. We are not a law firm and this is not legal advice. The Control Record reflects self-reported answers and is not an audit, a certification, or a guarantee of security. Some product links are affiliate links, labeled as such.</p>
   </div>
 </footer>
@@ -788,21 +794,29 @@ $("joinBtn").onclick = async () => {
 
 /* ---------- threat intel ---------- */
 const FALLBACK=[
-  {headline:"Vendor payment redirect using a cloned executive voicemail",category:"Payment fraud",published_at:"2026-08-01"},
-  {headline:"Three categories of data that should never enter a chatbot",category:"Data handling",published_at:"2026-07-28"},
-  {headline:"Setting a household verification code word",category:"Household",published_at:"2026-07-24"}
+  {headline:"Vendor payment redirect using a cloned executive voicemail",category:"Payment fraud",
+   body:"A voicemail that sounds exactly like the owner asks the bookkeeper to pay a vendor's \"new\" bank account today. A few seconds of public audio is enough to clone a voice. The fix is not spotting the fake: never change payment details on a call, voicemail, or email alone. Call back on a number already on file, ask for the verification phrase, and require a second approver above your threshold."},
+  {headline:"Three categories of data that should never enter a chatbot",category:"Data handling",
+   body:"1) Customer personal data — names with account numbers, SSNs, health or payment details. 2) Credentials — passwords, API keys, door codes, anything that grants access. 3) Confidential business material — contracts, pricing, legal matters, and anything under NDA. Free and personal chatbot accounts may keep or train on what you paste. Use an approved business account with training turned off, and strip identifiers before you paste."},
+  {headline:"Setting a household verification code word",category:"Household",
+   body:"Pick a word or phrase that isn't on social media, share it in person with family, and agree that any urgent call asking for money — an accident, an arrest, a stranded relative — must include it. No word, no money, no matter how real the voice sounds. Hang up and call the person back on their own number. Walk older relatives through it twice."}
 ];
+function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function paintFeed(rows){
   $("feedGrid").innerHTML = rows.slice(0,3).map(r=>{
-    const d=new Date(r.published_at+"T00:00:00").toLocaleDateString(undefined,{month:"short",day:"2-digit",year:"numeric"});
-    return '<a href="'+(r.url||"#")+'" class="item"><span class="mono">'+d+' · '+r.category+'</span><h3>'+r.headline+'</h3></a>';
+    const head='<span class="mono">'+esc(r.category)+'</span><h3>'+esc(r.headline)+'</h3>';
+    if(r.url) return '<a href="'+esc(r.url)+'" class="item">'+head+'</a>';
+    const fb=FALLBACK.find(f=>f.headline===r.headline);
+    const body=r.body||(fb&&fb.body);
+    if(!body) return '<div class="item">'+head+'</div>';
+    return '<details class="item"><summary>'+head+'<span class="more">Read more +</span></summary><p>'+esc(body)+'</p></details>';
   }).join("");
 }
 async function loadFeed(){
   if(!configured){ paintFeed(FALLBACK); return; }
   try{
     const {data,error} = await db.from("advisories")
-      .select("headline,category,published_at,url")
+      .select("*")
       .eq("is_live",true).eq("in_feed",true)
       .order("sort_order",{ascending:true});
     if(error) throw error;
